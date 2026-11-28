@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>免費資源情報中心</title>
+<style>
+*{box-sizing:border-box} body{font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;margin:0;background:#f6f7f9;color:#1c1c1e}
+header{background:#111827;color:#fff;padding:28px 20px} header h1{margin:0 0 6px;font-size:26px} header p{margin:4px 0;color:#cbd5e1;font-size:14px}
+.wrap{max-width:1080px;margin:0 auto;padding:20px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.stat{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:10px 14px;font-size:14px}
+.stat b{font-size:20px;display:block}
+input[type=search]{width:100%;padding:12px 14px;font-size:16px;border:1px solid #d1d5db;border-radius:10px;margin:8px 0 14px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.filters button{border:1px solid #d1d5db;background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13px}
+.filters button.on{background:#111827;color:#fff;border-color:#111827}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:16px}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px}
+.card h3{margin:10px 0 6px;font-size:17px}
+.top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px}
+.badge{border-radius:999px;padding:2px 9px;color:#fff;font-size:12px}
+.badge.ok{background:#16a34a} .badge.warn{background:#d97706} .badge.bad{background:#dc2626} .badge.mute{background:#6b7280}
+.cat{color:#6b7280} .exp{color:#dc2626} .ver{color:#6b7280}
+.quota{font-weight:600;font-size:14px;margin:6px 0}
+.meta{font-size:13px;color:#6b7280;margin:4px 0}
+.note{font-size:13px;line-height:1.6;color:#374151}
+.link{font-size:13px;color:#2563eb;text-decoration:none}
+footer{color:#6b7280;font-size:13px;padding:24px 20px;text-align:center}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>免費資源情報中心</h1>
+<p>免費 GPU、雲端沙箱、LLM／搜尋 API 額度的盤點。每一項都對過官方頁面或實際後台才列進來；已排除的也留著，避免重複踩雷。</p>
+<p>快照日期：2026-11-28 · 共 146 項 · 即時版在 Muse 的免費資源情報中心 Space</p>
+</div></header>
+<div class="wrap">
+<div class="stats">
+<div class="stat"><b>40</b>已接通</div>
+<div class="stat"><b>16</b>待處理</div>
+<div class="stat"><b>4</b>卡關</div>
+<div class="stat"><b>86</b>已排除</div>
+</div>
+<input type="search" id="q" placeholder="搜尋名稱、額度、備註…">
+<div class="filters" id="fStatus"><button data-f="status" data-v="" class="on">全部狀態</button><button data-f="status" data-v="connected">已接通（40）</button><button data-f="status" data-v="pending">待處理（16）</button><button data-f="status" data-v="blocked">卡關（4）</button><button data-f="status" data-v="rejected">已排除（86）</button></div>
+<div class="filters" id="fCat"><button data-f="cat" data-v="" class="on">全部分類</button><button data-f="cat" data-v="compute">算力／雲端（73）</button><button data-f="cat" data-v="llm">語言模型（58）</button><button data-f="cat" data-v="search">搜尋（11）</button><button data-f="cat" data-v="media">圖片／影音（3）</button><button data-f="cat" data-v="clinical">醫學（1）</button></div>
+<div class="grid" id="grid">
+<div class="card" data-status="rejected" data-cat="llm">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">語言模型</span></div>
+  <h3>AMD Token Lab</h3>
+  <p class="quota">免費會員 10 點，30 天效期（可延一次 15 天），免綁卡</p>
+  <p class="meta">重置：—　·　— <span class="ver">核實：2026-11-22</span></p>
+  <p class="note">2026-11-22 panda 決定放掉，不申訴（註冊被出口管制審查擋下、額度僅 10 點不值得花時間）；結案</p>
+  
+</div><div class="card" data-status="rejected" data-cat="llm">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">語言模型</span></div>
+  <h3>APIsFreeLLM</h3>
+  <p class="quota">每日 10,000 次或 1,000 萬 tokens 先到先得，單一 35B 模型、32k context、1 req/s</p>
+  <p class="meta">重置：每天　·　不穩定的免費 API <span class="ver">核實：2026-11-23</span></p>
+  <p class="note">官網確認免註冊免 key，但助理實測不穩：第一次無辜 prompt 回無關的 child_safety 拒絕、第二次逾時空回；不列可靠備援。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="compute">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">算力／雲端</span></div>
+  <h3>AWS Quick</h3>
+  <p class="quota">來源未明示額度；「每月免費 10 小時」官方頁面查無</p>
+  <p class="meta">重置：—　·　已排除的桌面 agent app <span class="ver">核實：2026-11-22</span></p>
+  <p class="note">產品與免費版屬實，但貼文兩大賣點官方頁面查無，且它是給使用者本人的獨立桌面 agent app，無 API 可給助理接，不進資源盤。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="compute">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">算力／雲端</span></div>
+  <h3>AgentKit by Scalekit</h3>
+  <p class="quota">MCP 閘道免費層每月 10,000 次工具呼叫</p>
+  <p class="meta">重置：每月　·　MCP 閘道 <span class="ver">核實：2026-11-22</span></p>
+  <p class="note">需逐一接 panda 各服務帳號，與現有 connector 重疊、效益低，不採用。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="compute">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">算力／雲端</span></div>
+  <h3>Altare Always Free</h3>
+  <p class="quota">來源未明示額度</p>
+  <p class="meta">重置：—　·　已取消的雲伺服器 <span class="ver">核實：2026-11-20</span></p>
+  <p class="note">已核實屬實（官方數字逐項對上），但 panda 於 2026-11-20 取消辦理：屬內地網站，依 panda 原則不採用，不要再建議註冊。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="compute">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">算力／雲端</span></div>
+  <h3>Altare Always Free 雲伺服器</h3>
+  <p class="quota">Always Free 雲伺服器，官方數字逐項對上</p>
+  <p class="meta">重置：—　·　雲伺服器 <span class="ver">核實：2026-11-20</span></p>
+  <p class="note">已核實屬實，但 panda 於 2026-11-20 取消辦理：屬內地網站，依 panda 原則「內地網站不用」不採用，不要再建議註冊。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="llm">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">語言模型</span></div>
+  <h3>AnyAPI</h3>
+  <p class="quota">每日 100K AnyTokens、免綁卡；免費層只開放少數 free 模型</p>
+  <p class="meta">重置：每天　·　已排除的聚合 <span class="ver">核實：2026-11-23</span></p>
+  <p class="note">官方定價頁確認每日 100K AnyTokens，但「約合 1 億 tokens」只是最便宜模型的理論換算；與 Kilo／OpenRouter 重疊，不註冊。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="compute">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">算力／雲端</span></div>
+  <h3>Anyscale</h3>
+  <p class="quota">稱新帳號 $100 credits 一次性</p>
+  <p class="meta">重置：—　·　GPU 算力（不採用） <span class="ver">核實：2026-11-21</span></p>
+  <p class="note">panda 實際註冊時，官方註冊頁要求 Invite code，無邀請碼無法完成註冊；$100 額度說法未能完成核實，之後不要再追。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="compute">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">算力／雲端</span></div>
+  <h3>Anyscale $100 額度</h3>
+  <p class="quota">$100 credits 一次性，約 20 小時 A100</p>
+  <p class="meta">重置：—　·　已結案的 GPU 額度 <span class="ver">核實：2026-11-21</span></p>
+  <p class="note">已結案不採用：panda 實際註冊時官方註冊頁要求 Invite code，無邀請碼無法完成註冊；$100 額度說法未能完成核實。</p>
+  
+</div><div class="card" data-status="pending" data-cat="compute">
+  <div class="top"><span class="badge warn">待處理</span><span class="cat">算力／雲端</span></div>
+  <h3>Azure for Students $100</h3>
+  <p class="quota">$100 額度</p>
+  <p class="meta">重置：—　·　學生雲端額度 <span class="ver">核實：2026-11-21</span></p>
+  <p class="note">與 GitHub Student Developer Pack 內的 Azure $100 額度為同一福利，panda 已決定延至 12/19 再提醒，不要重複報。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="compute">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">算力／雲端</span></div>
+  <h3>Blaxel</h3>
+  <p class="quota">Tier 0 免費僅指 10 台沙箱配額，算力按 GB-秒計費；沙箱 Tier 0 另有 7 天到期</p>
+  <p class="meta">重置：—　·　已排除的沙箱 <span class="ver">核實：2026-11-25</span></p>
+  <p class="note">官方定價頁實讀：無免費算力額度可領，不列入。</p>
+  
+</div><div class="card" data-status="pending" data-cat="compute">
+  <div class="top"><span class="badge warn">待處理</span><span class="cat">算力／雲端</span></div>
+  <h3>Bolt.new</h3>
+  <p class="quota">免費 $0 免綁卡，每月 100 萬 tokens、每日上限 30 萬</p>
+  <p class="meta">重置：每月　·　Antigravity 平替：免帳單全端 app 開發 <span class="ver">核實：2026-11-27</span></p>
+  <p class="note">2026-11-27 查核：免費 $0 免綁卡，每月 100 萬 tokens、每日上限 30 萬，約 3 天燒完一個月額度。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="compute">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">算力／雲端</span></div>
+  <h3>Boxes.dev Pro</h3>
+  <p class="quota">4 核 8G 雲端開發機</p>
+  <p class="meta">重置：—　·　已排除的開發機 <span class="ver">核實：2026-11-22</span></p>
+  <p class="note">不採用：貼文本人明說領取要綁銀行卡，綁卡即排除；且規格與已接通的 InstaBox 完全重疊、不含模型額度。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="llm">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">語言模型</span></div>
+  <h3>Braintrust $0 Starter</h3>
+  <p class="quota">每月 $10 模型額度</p>
+  <p class="meta">重置：每月　·　平台內建模型／評測，非通用 API <span class="ver">核實：2026-11-22</span></p>
+  <p class="note">每月 $10 模型額度屬實，但額度只供平台內建模型／評測功能，非通用 LLM API，對助理工具鏈無用。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="search">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">搜尋</span></div>
+  <h3>Brave Search API</h3>
+  <p class="quota">每月 $5 credits，但註冊需綁卡作身分驗證</p>
+  <p class="meta">重置：每月　·　已排除的搜尋 API <span class="ver">核實：2026-11-21</span></p>
+  <p class="note">已評估不採用：舊 2,000 次/月免費層已於 2026-02 取消，現為每月 $5 credits 但註冊需綁卡，觸及綁卡紅線；不要再回報。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="llm">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">語言模型</span></div>
+  <h3>Cerebras</h3>
+  <p class="quota">來源未明示額度</p>
+  <p class="meta">重置：—　·　未能核實的免費層 <span class="ver">核實：2026-11-21</span></p>
+  <p class="note">已評估不採用：免費層與一次性試用額度說法互相矛盾，未能核實。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="llm">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">語言模型</span></div>
+  <h3>Cerebras 免費層</h3>
+  <p class="quota">未能核實</p>
+  <p class="meta">重置：—　·　模型推論 <span class="ver">核實：2026-11-21</span></p>
+  <p class="note">已評估、不採用：免費層與一次性試用額度說法互相矛盾，未能核實。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="compute">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">算力／雲端</span></div>
+  <h3>Cerebrium Hobby</h3>
+  <p class="quota">來源未明示額度；算力按秒計費、無免費算力量</p>
+  <p class="meta">重置：—　·　已排除的算力 <span class="ver">核實：2026-11-26</span></p>
+  <p class="note">官方定價頁核實：方案免費但算力按秒計費、無免費算力量，不符零成本，排除。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="llm">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">語言模型</span></div>
+  <h3>ChatGPT Fast 免費至 12/31</h3>
+  <p class="quota">來源未明示額度</p>
+  <p class="meta">重置：—　·　誤導說法更正 <span class="ver">核實：2026-11-27</span></p>
+  <p class="note">X 說法誤導：Fast 免費只限 ChatGPT Business 團隊，個人免費用戶沒有。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="compute">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">算力／雲端</span></div>
+  <h3>Chutes</h3>
+  <p class="quota">來源未明示額度</p>
+  <p class="meta">重置：—　·　已排除的推論服務 <span class="ver">核實：2026-11-26</span></p>
+  <p class="note">官方定價頁 FAQ 明寫目前無免費方案，需儲值，排除。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="compute">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">算力／雲端</span></div>
+  <h3>Cloady</h3>
+  <p class="quota">免費工作區僅 0.5 vCPU/1 GB/5 GB，需手機驗證</p>
+  <p class="meta">重置：—　·　已排除的工作區 <span class="ver">核實：2026-11-19</span></p>
+  <p class="note">免費工作區僅 0.5 vCPU/1 GB/5 GB，需手機驗證，超額整台轉付費，規模太小。</p>
+  
+</div><div class="card" data-status="connected" data-cat="compute">
+  <div class="top"><span class="badge ok">已接通</span><span class="cat">算力／雲端</span></div>
+  <h3>Cloudflare Workers + Workers AI</h3>
+  <p class="quota">Workers Free 每日 100,000 請求；Workers AI 每日免費 10,000 Neurons</p>
+  <p class="meta">重置：每天（Workers AI 00:00 UTC 重置）　·　輕量推論／小應用託管 <span class="ver">核實：2026-11-22</span></p>
+  <p class="note">已接通驗證：token 為 active、帳號可讀、Workers AI 實測推理正確；可用 Llama 3.3 70B、gpt-oss-120b、bge-m3、Whisper、Flux。</p>
+  
+</div><div class="card" data-status="connected" data-cat="compute">
+  <div class="top"><span class="badge ok">已接通</span><span class="cat">算力／雲端</span></div>
+  <h3>Cloudflare Workers ＋ Workers AI</h3>
+  <p class="quota">Workers Free 每日 100,000 請求；Workers AI 每日 10,000 Neurons（00:00 UTC 重置）</p>
+  <p class="meta">重置：—　·　儲存／自動化備援＋額外模型線：Workers AI 模型目錄含 llama-3.3-70b、gpt-oss-120b、bge-m3、Whisper、Flux <span class="ver">核實：2026-11-22</span></p>
+  <p class="note">2026-11-22 已接通驗證：token（pandamuse）verify 回 active、帳號與 Workers AI 模型清單皆 200、llama-3.2-3b 實測推理回覆正確；權限含 Workers Scripts／KV／Routes 寫入與 Workers AI 讀寫</p>
+  
+</div><div class="card" data-status="connected" data-cat="compute">
+  <div class="top"><span class="badge ok">已接通</span><span class="cat">算力／雲端</span></div>
+  <h3>CodeSandbox SDK</h3>
+  <p class="quota">每月 400 VM credits（約 Nano VM 40 小時）、最多 10 台並行</p>
+  <p class="meta">重置：每月　·　隔離 VM 沙箱 <span class="ver">核實：2026-11-27</span></p>
+  <p class="note">已接通驗證：vm-running 與 list 回 200，VM 建置測試回 201；儀表板顯示 0/0 credits 但建置未被擋，API 無額度查詢端點。</p>
+  
+</div><div class="card" data-status="connected" data-cat="llm">
+  <div class="top"><span class="badge ok">已接通</span><span class="cat">語言模型</span></div>
+  <h3>Cohere</h3>
+  <p class="quota">試用 key 每月 1,000 次呼叫，僅評估用</p>
+  <p class="meta">重置：每月　·　embed／rerank／對話評估線 <span class="ver">核實：2026-11-22</span></p>
+  <p class="note">connector custom.cohere 可用，models 回 200（37 個）、chat 實測 command-r7b 回 200。</p>
+  
+</div><div class="card" data-status="connected" data-cat="llm">
+  <div class="top"><span class="badge ok">已接通</span><span class="cat">語言模型</span></div>
+  <h3>Cohere 試用 key</h3>
+  <p class="quota">試用 key 每月 1,000 次呼叫</p>
+  <p class="meta">重置：每月　·　對話／embed／rerank 評估用 <span class="ver">核實：2026-11-22</span></p>
+  <p class="note">已接好並驗證：models 回 200（37 個，含 Command 對話、embed、rerank、aya、transcribe）、chat 實測 command-r7b 回 200；僅評估用途。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="compute">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">算力／雲端</span></div>
+  <h3>CronCoco</h3>
+  <p class="quota">永久免費 5 任務、每月 5,000 次執行、15 分鐘最小間隔，頁面明寫免綁卡</p>
+  <p class="meta">重置：—　·　純 API cron，cron 三選一備案（未選） <span class="ver">核實：2026-11-23</span></p>
+  <p class="note">cron 三選一已選 Delay.run 並接通，此備案關閉，需要時再開</p>
+  <a class="link" href="https://www.croncoco.io/" target="_blank" rel="noopener">官方連結 ↗</a>
+</div><div class="card" data-status="rejected" data-cat="llm">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">語言模型</span></div>
+  <h3>Crusoe Cloud</h3>
+  <p class="quota">來源未明示額度</p>
+  <p class="meta">重置：—　·　已排除的推論服務 <span class="ver">核實：2026-11-26</span></p>
+  <p class="note">官方文件寫明用推論服務前須啟用帳單、需有效非預付信用卡，觸綁卡紅線，排除。</p>
+  
+</div><div class="card" data-status="connected" data-cat="compute">
+  <div class="top"><span class="badge ok">已接通</span><span class="cat">算力／雲端</span></div>
+  <h3>Daytona</h3>
+  <p class="quota">新帳號 $200 免費算力按秒計費、官方定價頁未要求綁卡；免費額度不能用於 GPU 沙箱，用完轉按量計費</p>
+  <p class="meta">重置：—　·　AI agent 雲端沙箱（API＋SDK＋CLI、內建 MCP） <span class="ver">核實：2026-11-23</span></p>
+  <p class="note">2026-11-23 已接通驗證：connector custom.daytona，sandboxes 列表回 200（新帳號為空）；API 主機已搬到 app.daytona.io，舊 api.daytona.io 只轉址官網</p>
+  <a class="link" href="https://www.daytona.io/pricing" target="_blank" rel="noopener">官方連結 ↗</a>
+</div><div class="card" data-status="connected" data-cat="compute">
+  <div class="top"><span class="badge ok">已接通</span><span class="cat">算力／雲端</span></div>
+  <h3>Delay.run</h3>
+  <p class="quota">每月 1,000 次請求、功能全開、免綁卡，超量暫停到下月不扣款</p>
+  <p class="meta">重置：—　·　託管 cron，cron 三選一首選（已接通） <span class="ver">核實：2026-11-23</span></p>
+  <p class="note">2026-11-23 已接通驗證：connector custom.delay-run，/api/v1/crons 與 /api/v1/jobs 列表皆回 200；未版本號路徑是 POST-only 會回 405</p>
+  <a class="link" href="https://delay.run/" target="_blank" rel="noopener">官方連結 ↗</a>
+</div><div class="card" data-status="pending" data-cat="compute">
+  <div class="top"><span class="badge warn">待處理</span><span class="cat">算力／雲端</span></div>
+  <h3>E2B Hobby</h3>
+  <p class="quota">$100 一次性額度</p>
+  <p class="meta">重置：—　·　沙箱附條件備選 <span class="ver">核實：2026-11-23</span></p>
+  <p class="note">官方定價頁核實 $100 一次性額度，但部分帳號會被要求一次性 $5 刷卡驗證防濫用；遇刷卡即停，優先 Daytona／Vercel，不列首選。</p>
+  
+</div><div class="card" data-status="connected" data-cat="search">
+  <div class="top"><span class="badge ok">已接通</span><span class="cat">搜尋</span></div>
+  <h3>Exa</h3>
+  <p class="quota">Starter 每月 $10 credits（約 2,500 次 Lite 搜尋）</p>
+  <p class="meta">重置：每月 1 日　·　搜尋 API 備援，與 Tavily 互備 <span class="ver">核實：2026-11-21</span></p>
+  <p class="note">connector custom.exa 可用，search 實測回 200（2 結果 auto 搜尋收費 $0.007，從每月 $10 免費額度扣）；Exa 的 key 只在建立當下顯示完整內容。</p>
+  
+</div><div class="card" data-status="connected" data-cat="search">
+  <div class="top"><span class="badge ok">已接通</span><span class="cat">搜尋</span></div>
+  <h3>Exa 搜尋 API</h3>
+  <p class="quota">Starter 每月 $10 credits（約 2,500 次 Lite 搜尋），不累積</p>
+  <p class="meta">重置：每月 1 日重置　·　與 Tavily 互為搜尋 API 備援 <span class="ver">核實：2026-11-21</span></p>
+  <p class="note">已接好並驗證：search 實測回 200（2 結果 auto 搜尋收費 $0.007）；key 只在建立當下顯示完整內容，前兩次貼遮罩版導致 401。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="llm">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">語言模型</span><span class="exp">到期：2026-11-25</span></div>
+  <h3>Fikra API</h3>
+  <p class="quota">DeepSeek V4.1 Flash 免費 route，限額 30 req/min、300 req/day、1M tokens/day</p>
+  <p class="meta">重置：—　·　已不採用的肯亞聚合平台 <span class="ver">核實：2026-11-22</span></p>
+  <p class="note">官網核實大致屬實，但僅剩 3 天窗口、與既有 DeepSeek 線重疊、第三方聚合商非原廠，不採用。</p>
+  
+</div><div class="card" data-status="connected" data-cat="search">
+  <div class="top"><span class="badge ok">已接通</span><span class="cat">搜尋</span></div>
+  <h3>Firecrawl Keyless</h3>
+  <p class="quota">來源未明示額度；keyless 有速率限制</p>
+  <p class="meta">重置：—　·　網頁擷取備援（JS 頁、PDF） <span class="ver">核實：2026-11-26</span></p>
+  <p class="note">助理實測：免 key、免註冊，POST api.firecrawl.dev/v2/scrape 與 /v2/search 皆回 success；crawl／map／monitor／extract 需帳號，免費帳號額度未核實暫不註冊。</p>
+  <a class="link" href="https://www.firecrawl.dev/agent-onboarding/SKILL.md" target="_blank" rel="noopener">官方連結 ↗</a>
+</div><div class="card" data-status="rejected" data-cat="compute">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">算力／雲端</span></div>
+  <h3>Fly.io</h3>
+  <p class="quota">無卡僅一次性 $1、7 天到期</p>
+  <p class="meta">重置：—　·　雲端平台（不採用） <span class="ver">核實：2026-11-24</span></p>
+  <p class="note">官方文件確認無卡僅一次性 $1、7 天到期，額度太小，不列入。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="compute">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">算力／雲端</span><span class="exp">到期：2026-11-24</span></div>
+  <h3>Fly.io 免費層</h3>
+  <p class="quota">無卡僅一次性 $1、7 天到期</p>
+  <p class="meta">重置：—　·　雲端託管 <span class="ver">核實：2026-11-24</span></p>
+  <p class="note">官方文件確認無卡僅一次性 $1、7 天到期，額度太小，不列入。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="compute">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">算力／雲端</span></div>
+  <h3>Fly.io 免費層／Sprites</h3>
+  <p class="quota">無卡僅一次性 $1、7 天到期</p>
+  <p class="meta">重置：—　·　已排除的算力 <span class="ver">核實：2026-11-24</span></p>
+  <p class="note">官方文件確認無卡僅一次性 $1、7 天到期，額度太小，不列入。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="llm">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">語言模型</span></div>
+  <h3>FreeLLMAPI</h3>
+  <p class="quota">87 家免費額度聚合、101 億為全註冊的理論總和</p>
+  <p class="meta">重置：—　·　開源聚合器，現階段不採用 <span class="ver">核實：2026-11-20</span></p>
+  <p class="note">GitHub 專案屬實（55k 星、MIT），僅限個人實驗；現階段不採用（已有 Groq 直連），日後若集多家 API 再評估。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="llm">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">語言模型</span></div>
+  <h3>FreeLLMAPI 開源聚合器</h3>
+  <p class="quota">87 家免費額度聚合、101 億為全註冊的理論總和</p>
+  <p class="meta">重置：—　·　免費額度聚合目錄 <span class="ver">核實：2026-11-20</span></p>
+  <p class="note">GitHub 專案屬實，僅限個人實驗；現階段不採用（已有 Groq 直連，聚合價值要等多把 key 才顯現），日後若集多家 API 再評估。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="compute">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">算力／雲端</span></div>
+  <h3>Freebuff</h3>
+  <p class="quota">按時數計（美等國 30h/日、其他地區 5h/日、VPN 4h/日）</p>
+  <p class="meta">重置：每日　·　獨立編程 Agent（不採用） <span class="ver">核實：2026-11-20</span></p>
+  <p class="note">Codebuff 團隊出品、廣告贊助屬實；是獨立編程 Agent、非可接入的 API，對助理工具鏈無用，未建議採用。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="llm">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">語言模型</span></div>
+  <h3>Freebuff 免費 AI 編程 Agent</h3>
+  <p class="quota">按時數計（美等國 30h/日、其他地區 5h/日、VPN 4h/日）</p>
+  <p class="meta">重置：每天　·　獨立編程 Agent，非 API <span class="ver">核實：2026-11-20</span></p>
+  <p class="note">Codebuff 團隊出品、廣告贊助屬實；是獨立編程 Agent、非可接入的 API，對助理工具鏈無用，未建議採用。</p>
+  
+</div><div class="card" data-status="blocked" data-cat="compute">
+  <div class="top"><span class="badge bad">卡關</span><span class="cat">算力／雲端</span></div>
+  <h3>Freestyle</h3>
+  <p class="quota">每月 200 vCPU-hours、400 GiB-hours 記憶體、60,000 GiB-hours 儲存、50 GB 傳輸</p>
+  <p class="meta">重置：每月　·　雲端 VM 沙箱（實質不可用） <span class="ver">核實：2026-11-24</span></p>
+  <p class="note">驗證更正卡關：vms 列表回 200，但 create 回 403「帳號需先綁卡才能建 VM，免費層不收費」；依 panda 零綁卡原則停在此步、不加卡。</p>
+  
+</div><div class="card" data-status="connected" data-cat="llm">
+  <div class="top"><span class="badge ok">已接通</span><span class="cat">語言模型</span></div>
+  <h3>Gemini API</h3>
+  <p class="quota">免費層；官方未在 pricing 頁公布固定每日請求數</p>
+  <p class="meta">重置：—　·　模型線備援，僅公開、非敏感內容 <span class="ver">核實：2026-11-22</span></p>
+  <p class="note">已接通驗證：models 清單回 200（60+ 模型）；generateContent 實測三個模型皆回 503 high demand，生成待重驗；key 在 API 端為免費層，Pro 回 429、限額 0。</p>
+  
+</div><div class="card" data-status="connected" data-cat="llm">
+  <div class="top"><span class="badge ok">已接通</span><span class="cat">語言模型</span></div>
+  <h3>Gemini API 免費層</h3>
+  <p class="quota">免費層（AI Studio 預設限額），內容會被 Google 用於改進產品</p>
+  <p class="meta">重置：—　·　Google 原廠模型線：Gemini 3.x／4 預覽、Gemma 4、生圖、TTS、轉錄、embedding；只丟公開／非敏感內容 <span class="ver">核實：2026-11-23</span></p>
+  <p class="note">2026-11-22 key 已接通：models 清單回 200（60+ 模型）。2026-11-23 重驗 generateContent，預設 gemini-3.8-flash 仍回 503 high demand，生成維持待不塞車時段重驗；gemini-2.5-flash 已不開放新用戶。此 key 在 API 端屬免費層，app 會員不會帶到 API</p>
+  <a class="link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">官方連結 ↗</a>
+</div><div class="card" data-status="pending" data-cat="compute">
+  <div class="top"><span class="badge warn">待處理</span><span class="cat">算力／雲端</span></div>
+  <h3>GitHub Codespaces</h3>
+  <p class="quota">個人免費帳號每月 120 core-hours＋15 GB 儲存</p>
+  <p class="meta">重置：每月　·　備用工作台 <span class="ver">核實：2026-11-19</span></p>
+  <p class="note">panda 已有 GitHub 帳號可直接用；助理直接操作有限，作備用工作台。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="llm">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">語言模型</span></div>
+  <h3>GitHub Models</h3>
+  <p class="quota">來源未明示額度；先前 50–150 次／天限額已失效</p>
+  <p class="meta">重置：—　·　已退役的模型線 <span class="ver">核實：2026-11-23</span></p>
+  <p class="note">官方文件實讀：GitHub Models 已於 2026-07-30 全面退役，playground／模型目錄／推論 API／BYOK 全部關閉；從可用清單移除。</p>
+  
+</div><div class="card" data-status="pending" data-cat="compute">
+  <div class="top"><span class="badge warn">待處理</span><span class="cat">算力／雲端</span></div>
+  <h3>GitHub Student Developer Pack</h3>
+  <p class="quota">含 GitHub Pro／Copilot、Codespaces 升至 180 core-hours、Azure $100 額度等 80+ 項夥伴優惠</p>
+  <p class="meta">重置：—　·　學生福利包 <span class="ver">核實：2026-11-19</span></p>
+  <p class="note">醫學生可申請；panda 於 2026-11-19 決定延後，下個月同一時間再提醒，已設一次性提醒 2026-12-19 約 16:30 台北。</p>
+  
+</div><div class="card" data-status="connected" data-cat="llm">
+  <div class="top"><span class="badge ok">已接通</span><span class="cat">語言模型</span></div>
+  <h3>Gonka</h3>
+  <p class="quota">免費層每月至少 100 萬 tokens</p>
+  <p class="meta">重置：每月（每月 1 日重置）　·　去中心化模型閘道備援；不傳私人資料 <span class="ver">核實：2026-11-22</span></p>
+  <p class="note">已接好並驗證：models 回 200、chat 實測回 200</p>
+  
+</div><div class="card" data-status="connected" data-cat="llm">
+  <div class="top"><span class="badge ok">已接通</span><span class="cat">語言模型</span></div>
+  <h3>Gonka Broker</h3>
+  <p class="quota">免費層每月至少 100 萬 tokens</p>
+  <p class="meta">重置：每月 1 日重置　·　去中心化閘道模型線，不傳私人資料 <span class="ver">核實：2026-11-22</span></p>
+  <p class="note">已接好並驗證：models 回 200、chat 實測回 200；去中心化閘道，不傳私人／敏感資料。</p>
+  
+</div><div class="card" data-status="pending" data-cat="llm">
+  <div class="top"><span class="badge warn">待處理</span><span class="cat">語言模型</span></div>
+  <h3>Google AI Pro／Ultra 每月 Cloud 點數</h3>
+  <p class="quota">Pro 每月 $10、Ultra 5x $40、Ultra 20x $100 促銷 Cloud 點數，可抵自己的 Gemini API 金鑰；每筆自發放起 12 個月有效</p>
+  <p class="meta">重置：—　·　把 Gemini API 免費層升級為付費層點數 <span class="ver">核實：2026-11-27</span></p>
+  <p class="note">官方 AI Studio 文件證實；領取需在 AI Studio 用同一帳號建帳單帳戶並綁卡預付 $5，依零成本原則不自動推，需 panda 自己決定。</p>
+  <a class="link" href="https://aistudio.google.com/learn/claim-google-ai-plan-credits-in-ai-studio" target="_blank" rel="noopener">官方連結 ↗</a>
+</div><div class="card" data-status="pending" data-cat="compute">
+  <div class="top"><span class="badge warn">待處理</span><span class="cat">算力／雲端</span></div>
+  <h3>Google AI Studio Build 模式</h3>
+  <p class="quota">免費（照 Gemini 免費層限速，Pro 會員額度較高）；符合資格的個人帳號可免帳單發佈 2 個全端 app</p>
+  <p class="meta">重置：—　·　Antigravity 平替：免費全端 app 發佈 <span class="ver">核實：2026-11-27</span></p>
+  <p class="note">2026-11-27 查核：Build 模式免費；有付費 Cloud 帳單帳戶者不符免帳單發佈資格。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="llm">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">語言模型</span><span class="exp">到期：2026-12-31</span></div>
+  <h3>Google AI 學生方案</h3>
+  <p class="quota">美國在學大學生 12 個月免費 Pro；非美國學生為 AI Plus 12 個月免費</p>
+  <p class="meta">重置：—　·　不列為新資源的學生方案 <span class="ver">核實：2026-11-28</span></p>
+  <p class="note">官方核實：panda 就讀台灣醫學院，適用的是 AI Plus 而非 Pro；AI Plus 不含每月 Cloud 點數，對助理 API 額度無新增幫助，且 panda 已是 Pro 付費會員，不列為新資源。</p>
+  
+</div><div class="card" data-status="blocked" data-cat="compute">
+  <div class="top"><span class="badge bad">卡關</span><span class="cat">算力／雲端</span></div>
+  <h3>Google Colab API</h3>
+  <p class="quota">免費層即免費 runtime，額度依帳號訂閱層級</p>
+  <p class="meta">重置：—　·　程式化開／關 runtime 並執行 Python（connector 路走不通，改瀏覽器操作） <span class="ver">核實：2026-11-23</span></p>
+  <p class="note">2026-11-23 流程走到最後一步卡關：GCP 專案 pandamuse（ID arcane-pipe-515603-g8）與 Desktop OAuth 用戶端 pandamuse-colab-mcp 已建好、同意畫面已設定（外部／測試、panda 為測試使用者），但 Muse 安全連接流程要求 OAuth 端點同屬一個網域，Google 授權端點 accounts.google.com 與 token 端點 oauth2.googleapis.com 跨網域，無法註冊為 connector，依官方技能規範不繞路。Colab 改走瀏覽器路線（雲端瀏覽器已登入 panda 帳號可直接操作），GPU 主力仍 Kaggle、12/19 後 HF ZeroGPU 備援</p>
+  <a class="link" href="https://developers.google.com/colab/api/reference/mcp" target="_blank" rel="noopener">官方連結 ↗</a>
+</div><div class="card" data-status="blocked" data-cat="compute">
+  <div class="top"><span class="badge bad">卡關</span><span class="cat">算力／雲端</span></div>
+  <h3>Google Colab API／MCP</h3>
+  <p class="quota">免費層即免費 runtime，額度依帳號訂閱層級</p>
+  <p class="meta">重置：—　·　程式化開／關 runtime 並執行 Python <span class="ver">核實：2026-11-23</span></p>
+  <p class="note">2026-11-23 卡關：GCP 專案與 OAuth 用戶端已建好，但 Muse 安全連接流程無法註冊跨網域 OAuth 端點；改走瀏覽器操作，不建 connector。</p>
+  
+</div><div class="card" data-status="connected" data-cat="llm">
+  <div class="top"><span class="badge ok">已接通</span><span class="cat">語言模型</span></div>
+  <h3>Groq</h3>
+  <p class="quota">gpt-oss-20b 實測額度 1,000 RPD／8K TPM</p>
+  <p class="meta">重置：—　·　快速小活的模型線 <span class="ver">核實：2026-11-19</span></p>
+  <p class="note">已接好並驗證：models 與 chat 均 200，gpt-oss-20b 回傳額度與官方一致；API 需帶 curl User-Agent，否則 Cloudflare 1010 擋下。</p>
+  
+</div><div class="card" data-status="connected" data-cat="llm">
+  <div class="top"><span class="badge ok">已接通</span><span class="cat">語言模型</span></div>
+  <h3>Groq Cloud</h3>
+  <p class="quota">gpt-oss-20b 實測 1,000 RPD／8K TPM</p>
+  <p class="meta">重置：—　·　快速小活模型線 <span class="ver">核實：2026-11-19</span></p>
+  <p class="note">已接好並驗證，connector custom.groq 可用，models 與 chat 均回 200；API 需帶 curl User-Agent，否則 Cloudflare 1010 擋下。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="llm">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">語言模型</span></div>
+  <h3>Hetzner Inference</h3>
+  <p class="quota">每分鐘 10 次／400 萬入／10 萬出；Qwen3.6-35B-A3B 與 Qwen3.8-27B、262K 上下文</p>
+  <p class="meta">重置：—　·　已排除的推論 API <span class="ver">核實：2026-11-20</span></p>
+  <p class="note">panda 註冊到付款方式頁，確認必須綁付款方式才能完成開通，panda 決定不做了，未綁卡、未扣款；之後不要再推薦。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="llm">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">語言模型</span></div>
+  <h3>Hetzner Inference 免費 API</h3>
+  <p class="quota">Qwen3.6-35B-A3B 與 Qwen3.8-27B、262K 上下文、每分鐘 10 次／400 萬入／10 萬出</p>
+  <p class="meta">重置：—　·　模型推論 API <span class="ver">核實：2026-11-20</span></p>
+  <p class="note">已結案：panda 註冊到付款方式頁，確認必須綁付款方式才能完成開通，panda 決定不做了，未綁卡、未扣款；之後不要再推薦。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="compute">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">算力／雲端</span></div>
+  <h3>HiDNS 免費子域名</h3>
+  <p class="quota">一人一帳號一子域名</p>
+  <p class="meta">重置：—　·　已排除的子域名活動 <span class="ver">核實：2026-11-21</span></p>
+  <p class="note">活動屬實（邀請碼 11/21 08:00–11/22 07:59 台北時間有效），但 HiDNS 是內地服務，依 panda 原則直接排除；且只是母域下的子域名、尚未進 Public Suffix List。</p>
+  
+</div><div class="card" data-status="pending" data-cat="compute">
+  <div class="top"><span class="badge warn">待處理</span><span class="cat">算力／雲端</span></div>
+  <h3>Hugging Face ZeroGPU</h3>
+  <p class="quota">免費帳號每日 5 分鐘 RTX Pro 6000 Blackwell GPU；自架 Space 需帳號滿 30 天＋驗證 email、上限 2 個</p>
+  <p class="meta">重置：每天　·　短時生圖／推論 GPU <span class="ver">核實：2026-11-19</span></p>
+  <p class="note">panda 已於 2026-11-19 註冊並回報完成，30 天時鐘起算，約 2026-12-19 滿 30 天可架 ZeroGPU Space，到時提醒。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="llm">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">語言模型</span><span class="exp">到期：2026-12-28</span></div>
+  <h3>Inception Mercury 3</h3>
+  <p class="quota">新帳號一次 1 億免費 tokens</p>
+  <p class="meta">重置：—　·　已關閉註冊的模型線 <span class="ver">核實：2026-11-20</span></p>
+  <p class="note">已結案不採用：登入頁公告「New sign-ups for the Inception API are closed」，新帳號無法註冊；API 本身亦將於 2026-12-28 關閉。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="llm">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">語言模型</span></div>
+  <h3>Inferbase</h3>
+  <p class="quota">Free 每月 5,000 次請求，但免費託管推論實際只有每日 100 次、每日 $0.50 用量</p>
+  <p class="meta">重置：每天　·　額度太小的推論 <span class="ver">核實：2026-11-23</span></p>
+  <p class="note">官方 billing 文件確認 Free 每月 5,000 次請求，但免費託管推論上限低、僅限輸出價 ≤$2/1M 的模型；額度太小，不註冊。</p>
+  
+</div><div class="card" data-status="connected" data-cat="compute">
+  <div class="top"><span class="badge ok">已接通</span><span class="cat">算力／雲端</span></div>
+  <h3>InstaBox</h3>
+  <p class="quota">免費層 1 台 4 vCPU/8 GiB/20 GB 持久碟</p>
+  <p class="meta">重置：—　·　重活／長跑的常駐工作台 <span class="ver">核實：2026-11-19</span></p>
+  <p class="note">已接好並驗證：免費層 1 台 4 vCPU/8 GiB/20 GB 持久碟，connector custom.instabox 可用；平時暫停。</p>
+  
+</div><div class="card" data-status="connected" data-cat="search">
+  <div class="top"><span class="badge ok">已接通</span><span class="cat">搜尋</span></div>
+  <h3>Jina AI</h3>
+  <p class="quota">新 key 一次性 1,000 萬 tokens（非每月重發），非商業用途（CC-BY-NC）；Reader 免 key 20 RPM、有 key 500 RPM</p>
+  <p class="meta">重置：—　·　embeddings／reranker／Reader 共用 token 池，補 Cohere 單一來源 <span class="ver">核實：2026-11-23</span></p>
+  <p class="note">2026-11-23 已接通驗證：connector custom.jina，embeddings（1024 維）與 rerank 皆實測回 200、結果正確；註冊未要求綁卡。一次性 token 池不補充，排在 Cohere 後面用</p>
+  <a class="link" href="https://jina.ai/reader/" target="_blank" rel="noopener">官方連結 ↗</a>
+</div><div class="card" data-status="connected" data-cat="compute">
+  <div class="top"><span class="badge ok">已接通</span><span class="cat">算力／雲端</span></div>
+  <h3>Kaggle</h3>
+  <p class="quota">免費 T4 x2 GPU，每週 30 GPU 小時、TPU 20 小時</p>
+  <p class="meta">重置：每週（週六 00:00 UTC＝台北 08:00 刷新）　·　轉錄／跑模型的主力 GPU <span class="ver">核實：2026-11-19</span></p>
+  <p class="note">已接好並驗證：T4 x2、GPU 30 小時/週、TPU 20 小時/週，connector custom.kaggle 可用。</p>
+  
+</div><div class="card" data-status="connected" data-cat="llm">
+  <div class="top"><span class="badge ok">已接通</span><span class="cat">語言模型</span></div>
+  <h3>Kilo AI Gateway</h3>
+  <p class="quota">:free 模型零費用、匿名每 IP 每小時 200 次，免帳號免 key</p>
+  <p class="meta">重置：—　·　OpenAI 相容 LLM API（免 key 備援），只用公開內容 <span class="ver">核實：2026-11-23</span></p>
+  <p class="note">2026-11-23 助理實測通過：免帳號免 key，chat 用 nvidia/nemotron-3-ultra-550b-a55b:free 回 200、回覆正確、cost 0；models 清單匿名可讀。免費模型可能被上游記錄 prompt，只用公開內容；baidu／inclusionai 的免費模型不呼叫</p>
+  <a class="link" href="https://ai-gateway.kilo.ai/api/v1" target="_blank" rel="noopener">官方連結 ↗</a>
+</div><div class="card" data-status="pending" data-cat="llm">
+  <div class="top"><span class="badge warn">待處理</span><span class="cat">語言模型</span><span class="exp">到期：2026-12-31</span></div>
+  <h3>Kiro</h3>
+  <p class="quota">黑客松一次性 4,000 credits；學生方案每月 1,000 credits 免費一年；常態免費方案每月 50 credits</p>
+  <p class="meta">重置：—　·　AI 編程額度（panda 問起查核） <span class="ver">核實：2026-11-25</span></p>
+  <p class="note">兩檔：黑客松 12/1 中午 PT 前申請、12/4 前兌換、12/31 到期，需政府證件＋人臉驗證且限參賽作品；學生方案限 174 所合作大學名單內，SheerID＋學校信箱驗證。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="compute">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">算力／雲端</span></div>
+  <h3>Kubana Cloud VPS</h3>
+  <p class="quota">來源未明示額度</p>
+  <p class="meta">重置：—　·　已排除的 VPS <span class="ver">核實：2026-11-22</span></p>
+  <p class="note">「90 天免費」指方案試用，VPS 本身按預付點數計費、需儲值點數，非免費 VPS；MCP 端點健康檢查亦失敗。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="compute">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">算力／雲端</span></div>
+  <h3>Kuberns</h3>
+  <p class="quota">僅 7 天免費試用</p>
+  <p class="meta">重置：—　·　已排除的服務 <span class="ver">核實：2026-11-22</span></p>
+  <p class="note">僅 7 天免費試用，期太短，不採用。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="llm">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">語言模型</span></div>
+  <h3>LLM7.io</h3>
+  <p class="quota">來源未明示額度</p>
+  <p class="meta">重置：—　·　已退場的免費層 <span class="ver">核實：2026-11-23</span></p>
+  <p class="note">免費層已退場：2026-11-22 起改 pay-as-you-go，$5 起儲值；不再回報。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="compute">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">算力／雲端</span></div>
+  <h3>LXI.be</h3>
+  <p class="quota">Free €0 永久、5 GB 空間、流量不限、PHP+MariaDB</p>
+  <p class="meta">重置：—　·　虛擬主機（不採用） <span class="ver">核實：2026-11-20</span></p>
+  <p class="note">歐盟（德國）服務，官方首頁屬實；屬部落格／WordPress 型主機，不補我們現有缺口，未建議註冊。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="compute">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">算力／雲端</span></div>
+  <h3>LXI.be 免費虛擬主機</h3>
+  <p class="quota">Free €0 永久、5 GB 空間、流量不限</p>
+  <p class="meta">重置：—　·　部落格／WordPress 型主機 <span class="ver">核實：2026-11-20</span></p>
+  <p class="note">歐盟（德國）服務，官方首頁屬實；屬部落格／WordPress 型主機，不補現有缺口，未建議註冊。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="llm">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">語言模型</span></div>
+  <h3>Leaflow</h3>
+  <p class="quota">來源未明示額度</p>
+  <p class="meta">重置：—　·　已排除的 Token 聚合 <span class="ver">核實：2026-11-28</span></p>
+  <p class="note">2026-11-28 再核實：官方定價頁仍明寫首次使用前須先儲值至少 US$1，11-21 不採用結論維持，不重報。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="llm">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">語言模型</span></div>
+  <h3>Leaflow 送 Token</h3>
+  <p class="quota">稱送 Token</p>
+  <p class="meta">重置：—　·　模型 API <span class="ver">核實：2026-11-21</span></p>
+  <p class="note">已核實不採用：官網明定首次使用前需先儲值至少 US$1，非真免費；論壇實測新註冊帳號亦無額度。不要再回報。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="compute">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">算力／雲端</span></div>
+  <h3>LiberClaw</h3>
+  <p class="quota">實測僅 1 核／2GB 且只有 IPv6</p>
+  <p class="meta">重置：—　·　已排除的 agent 平台 <span class="ver">核實：2026-11-21</span></p>
+  <p class="note">平台本身屬實，但貼文賣點是鑽漏洞——用 agent 的 bash 加 SSH 公鑰把 VM 當免費 VPS，貼文自承可能違反使用條款隨時失效；規格不如已接好的 InstaBox 與 Simular。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="compute">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">算力／雲端</span></div>
+  <h3>Lightning AI</h3>
+  <p class="quota">註冊 5 credits、綁卡 +25、約 50 GPU 小時、12 個月有效</p>
+  <p class="meta">重置：—　·　已排除的 GPU <span class="ver">核實：2026-11-21</span></p>
+  <p class="note">貼文屬實，但主要額度需綁卡，依綁卡排除原則不採用；不綁卡的部分不如已接好的 Kaggle。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="compute">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">算力／雲端</span></div>
+  <h3>Lightning AI 免費額度</h3>
+  <p class="quota">註冊 5 credits、綁卡 +25、約 50 GPU 小時、12 個月有效</p>
+  <p class="meta">重置：—　·　GPU 算力 <span class="ver">核實：2026-11-21</span></p>
+  <p class="note">已核實並回報 panda：貼文屬實，但主要額度需綁卡，依綁卡排除原則不採用；不綁卡的部分不如已接好的 Kaggle。不要再回報。</p>
+  
+</div><div class="card" data-status="pending" data-cat="compute">
+  <div class="top"><span class="badge warn">待處理</span><span class="cat">算力／雲端</span></div>
+  <h3>Lovable</h3>
+  <p class="quota">免費每天 5 credits、每月上限 30</p>
+  <p class="meta">重置：每天　·　Antigravity 平替試手 <span class="ver">核實：2026-11-27</span></p>
+  <p class="note">2026-11-27 查核：免費每天 5 credits、每月上限 30，約 6 天用完，僅適合試手。</p>
+  
+</div><div class="card" data-status="blocked" data-cat="media">
+  <div class="top"><span class="badge bad">卡關</span><span class="cat">圖片／影音</span></div>
+  <h3>MAGI-2 視頻生成</h3>
+  <p class="quota">來源未明示額度</p>
+  <p class="meta">重置：—　·　未能核實的生影片 <span class="ver">核實：2026-11-27</span></p>
+  <p class="note">官網抓取被擋（需 cookie），未能核實。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="llm">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">語言模型</span></div>
+  <h3>Mistral AI La Plateforme</h3>
+  <p class="quota">來源未明示額度</p>
+  <p class="meta">重置：—　·　已排除的模型線 <span class="ver">核實：2026-11-22</span></p>
+  <p class="note">panda 實測：新版 console 無啟用方案時不能建 key，啟用 pay-as-you-go 第一步就是買預付點數（$10 起）＋綁付款方式，等於付費牆；之後不再報 Mistral。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="compute">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">算力／雲端</span></div>
+  <h3>Modal Starter</h3>
+  <p class="quota">每月 $30 免費算力</p>
+  <p class="meta">重置：每月　·　已排除的算力 <span class="ver">核實：2026-11-20</span></p>
+  <p class="note">官方定價頁確認每月 $30 免費額度，但官方 billing 文件明定必須有付款方式存檔才能使用，觸及綁卡紅線，不採用。</p>
+  
+</div><div class="card" data-status="connected" data-cat="llm">
+  <div class="top"><span class="badge ok">已接通</span><span class="cat">語言模型</span></div>
+  <h3>NVIDIA NIM API</h3>
+  <p class="quota">多數模型 40 RPM，不按 token 計費；models 回 200（33 個模型）</p>
+  <p class="meta">重置：—　·　模型線備援 <span class="ver">核實：2026-11-20</span></p>
+  <p class="note">已接好並驗證：chat 實測 minimax-m3.1-flash 回 200；部分模型 listed 但未 provisioned 會 404。</p>
+  
+</div><div class="card" data-status="pending" data-cat="compute">
+  <div class="top"><span class="badge warn">待處理</span><span class="cat">算力／雲端</span></div>
+  <h3>Neon Postgres</h3>
+  <p class="quota">免費層 100 專案、每專案每月 100 CU-hours＋1 GB 儲存、5 GB 物件儲存</p>
+  <p class="meta">重置：每月　·　託管資料庫備援（Turso 之外） <span class="ver">核實：2026-11-23</span></p>
+  <p class="note">panda 已註冊專案 pandamuse（US East 2、Free plan），但 api.neon.tech 從助理環境連不上，API 實測待補驗；情報中心維持待處理。</p>
+  
+</div><div class="card" data-status="pending" data-cat="compute">
+  <div class="top"><span class="badge warn">待處理</span><span class="cat">算力／雲端</span></div>
+  <h3>Neon Postgres 免費層</h3>
+  <p class="quota">100 個專案，每專案每月 100 CU-hours＋1 GB 儲存，另含 5 GB 物件儲存；閒置 5 分鐘自動縮至零、不因閒置暫停專案</p>
+  <p class="meta">重置：—　·　託管 Postgres 資料庫（備援，API 待補驗） <span class="ver">核實：2026-11-23</span></p>
+  <p class="note">2026-11-22 panda 已註冊並建立專案 pandamuse（production 分支、US East 2、Free plan），API key 已存入 connector custom.neon；2026-11-23 再次重驗，helper 仍回 status 0（連線層異常、拿不到帳號資料），API 驗證維持待補；資料庫實際可用線是 Turso</p>
+  <a class="link" href="https://neon.com/pricing" target="_blank" rel="noopener">官方連結 ↗</a>
+</div><div class="card" data-status="rejected" data-cat="compute">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">算力／雲端</span></div>
+  <h3>Northflank Sandbox</h3>
+  <p class="quota">每月 $20 資源、2 服務/2 任務/1 資料庫</p>
+  <p class="meta">重置：每月　·　已排除的沙箱 <span class="ver">核實：2026-11-27</span></p>
+  <p class="note">官方頁明寫免費方案需有效付款方式防濫用，觸綁卡紅線；另 2026-10-30 資安事件官方要客戶假設環境變數已解密。不採用、不重報。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="compute">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">算力／雲端</span></div>
+  <h3>Novita AI Agent Sandbox</h3>
+  <p class="quota">來源未明示額度；餘額 $0</p>
+  <p class="meta">重置：—　·　已關閉的沙箱優惠 <span class="ver">核實：2026-11-26</span></p>
+  <p class="note">panda 註冊後問卷沒出現、餘額 $0，客服回覆確認 Sandbox Free $100 優惠已停發；無免費額度可用，關閉，不再推。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="llm">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">語言模型</span></div>
+  <h3>Nscale</h3>
+  <p class="quota">來源未明示額度；帳上餘額 $0</p>
+  <p class="meta">重置：—　·　已關閉的模型線 <span class="ver">核實：2026-11-25</span></p>
+  <p class="note">panda 確認 Console 餘額 0、無領取入口，說取消；$5 免費額度只出現在部落格與第三方整理，官方文件無明確領取入口，API 實測餘額 0、chat 回 429。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="llm">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">語言模型</span></div>
+  <h3>OVHcloud AI Endpoints</h3>
+  <p class="quota">匿名每 IP 每模型 2 次／分鐘（官方說法），實測從助理環境打不通</p>
+  <p class="meta">重置：—　·　OpenAI 相容 serverless 推論（實測不可用） <span class="ver">核實：2026-11-23</span></p>
+  <p class="note">2026-11-23 助理實測：models 清單匿名可讀，但 chat 兩次（gpt-oss-120b、Meta-Llama-3_3-70B-Instruct）皆回 API rate limit exceeded——匿名額度按 IP 計算，助理環境出口 IP 共用、額度桶長期是滿的，實際不可用；不註冊 OVH 帳號，關閉</p>
+  <a class="link" href="https://oai.endpoints.kepler.ai.cloud.ovh.net/v1" target="_blank" rel="noopener">官方連結 ↗</a>
+</div><div class="card" data-status="pending" data-cat="llm">
+  <div class="top"><span class="badge warn">待處理</span><span class="cat">語言模型</span></div>
+  <h3>One AI API Key</h3>
+  <p class="quota">$10 註冊額度＋6 款免費模型共享每日 100 次／500 萬 tokens</p>
+  <p class="meta">重置：每天　·　第三方聚合小額備援 <span class="ver">核實：2026-11-23</span></p>
+  <p class="note">官網確認免綁卡、Google 登入；額度小且與現有線重疊，暫不註冊，panda 想領再給步驟。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="compute">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">算力／雲端</span></div>
+  <h3>OpenClaw／Hermes</h3>
+  <p class="quota">軟體免費，模型與常駐主機自付</p>
+  <p class="meta">重置：—　·　自架 agent（現在不裝） <span class="ver">核實：2026-11-21</span></p>
+  <p class="note">2026-11-21 評估定案現在不裝：無工作量缺口，管理成本大於收益；觸發條件是量大、例行、標準明確的工作，到時首選 Hermes。</p>
+  
+</div><div class="card" data-status="connected" data-cat="clinical">
+  <div class="top"><span class="badge ok">已接通</span><span class="cat">醫學</span></div>
+  <h3>OpenEvidence</h3>
+  <p class="quota">來源未明示額度</p>
+  <p class="meta">重置：—　·　臨床查核，重要處置前核對 <span class="ver">核實：2026-11-21</span></p>
+  <p class="note">panda 已完成醫學生驗證、用 Gmail 登入，助理已用社區型肺炎第一線治療測試題驗證可用，答案正確附引用；只用去識別化情境。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="compute">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">算力／雲端</span></div>
+  <h3>OpenMausBot</h3>
+  <p class="quota">來源未明示額度；本身不給額度</p>
+  <p class="meta">重置：—　·　自架 agent 殼 <span class="ver">核實：2026-11-23</span></p>
+  <p class="note">查核大致屬實：GitHub milind-soni/OpenMausBot，Apache-2.0；屬自架 agent 殼，本身不給額度，須自備已登入的 Claude／Codex／Grok CLI 燒自己訂閱；給助理接不上。</p>
+  
+</div><div class="card" data-status="connected" data-cat="llm">
+  <div class="top"><span class="badge ok">已接通</span><span class="cat">語言模型</span></div>
+  <h3>OpenRouter 免費模型</h3>
+  <p class="quota">免費層 20 RPM／50 RPD（帳號累計買過 $10 升 1,000 RPD）</p>
+  <p class="meta">重置：—　·　免費模型聚合備援 <span class="ver">核實：2026-11-21</span></p>
+  <p class="note">已接好並驗證：models 回 200（免費清單 12 個）、chat 實測 nemotron-3-ultra:free 回 200 且 cost 0；個別 :free 模型會因上游共享池回 429，換一個即可。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="compute">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">算力／雲端</span></div>
+  <h3>Oracle Cloud Always Free</h3>
+  <p class="quota">Arm 2 OCPU／12 GB／200 GB</p>
+  <p class="meta">重置：—　·　已排除的雲伺服器 <span class="ver">核實：2026-11-19</span></p>
+  <p class="note">規格大，但官方 FAQ 明定註冊需信用卡／簽帳卡做身分驗證，觸及綁卡紅線，不採用。</p>
+  
+</div><div class="card" data-status="connected" data-cat="llm">
+  <div class="top"><span class="badge ok">已接通</span><span class="cat">語言模型</span><span class="exp">到期：2026-12-16</span></div>
+  <h3>Packet AI Token Factory</h3>
+  <p class="quota">免費期內的 3 個模型免費使用</p>
+  <p class="meta">重置：—　·　Groq／NVIDIA 的備援模型線 <span class="ver">核實：2026-11-21</span></p>
+  <p class="note">已接好並驗證：models 回 200（3 個模型與官方一致）；免費期只到 2026-12-16，之後轉按量計費。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="compute">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">算力／雲端</span></div>
+  <h3>Paperspace Gradient</h3>
+  <p class="quota">來源未明示額度</p>
+  <p class="meta">重置：—　·　已排除的 GPU <span class="ver">核實：2026-11-21</span></p>
+  <p class="note">已評估不採用：第三方實測表列為需綁卡，觸及紅線。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="compute">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">算力／雲端</span></div>
+  <h3>Paperspace Gradient 免費層</h3>
+  <p class="quota">未能核實</p>
+  <p class="meta">重置：—　·　GPU 算力 <span class="ver">核實：2026-11-21</span></p>
+  <p class="note">已評估、不採用：第三方實測表列為需綁卡，觸及紅線。</p>
+  
+</div><div class="card" data-status="connected" data-cat="search">
+  <div class="top"><span class="badge ok">已接通</span><span class="cat">搜尋</span></div>
+  <h3>Parallel MCP</h3>
+  <p class="quota">免帳號、免 API key；web_search／web_fetch 免費，超量只限速不扣錢</p>
+  <p class="meta">重置：—　·　Tavily／Exa 之外的第三條搜尋備援 <span class="ver">核實：2026-11-21</span></p>
+  <p class="note">屬實且已實測可用：本機 JSON-RPC 直連 web_search 回 200 帶出處結果；web_fetch 一次可讀 20 個網址且能處理 PDF。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="compute">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">算力／雲端</span></div>
+  <h3>Phrasence</h3>
+  <p class="quota">來源未明示額度；基本功能免登錄</p>
+  <p class="meta">重置：—　·　桌面划詞翻譯／AI 助手，無 API <span class="ver">核實：2026-11-27</span></p>
+  <p class="note">官網屬實：桌面划詞翻譯／AI 助手，基本功能免登錄；是給 panda 本人用的桌面工具、無 API 給助理接，翻譯要自帶 key，不採用。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="compute">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">算力／雲端</span></div>
+  <h3>Pi Bot</h3>
+  <p class="quota">本身不給額度，模型靠自接 API／訂閱／Ollama</p>
+  <p class="meta">重置：—　·　panda 自裝的本機 agent，非助理資源 <span class="ver">核實：2026-11-21</span></p>
+  <p class="note">開源的本機 AI agent 團隊軟體，跑在使用者自己的電腦上，不是能給助理用的雲端資源；panda 澄清是他自己要裝、與助理平行使用，已給安裝步驟與風控。</p>
+  
+</div><div class="card" data-status="connected" data-cat="media">
+  <div class="top"><span class="badge ok">已接通</span><span class="cat">圖片／影音</span></div>
+  <h3>Pollinations.ai</h3>
+  <p class="quota">舊版端點免註冊免 key，每 IP 每 45 秒一張新圖、JPEG 最大 768×768、帶小浮水印</p>
+  <p class="meta">重置：—　·　輕量生圖／文字備援，僅示意圖／配圖 <span class="ver">核實：2026-11-21</span></p>
+  <p class="note">已驗證可用：實測 curl 回 200；新版 gen.pollinations.ai 需 key＋Pollen 點數。</p>
+  
+</div><div class="card" data-status="connected" data-cat="compute">
+  <div class="top"><span class="badge ok">已接通</span><span class="cat">算力／雲端</span></div>
+  <h3>Prized</h3>
+  <p class="quota">新帳號一次性 $30 額度、免綁卡；餘額約 $29.998</p>
+  <p class="meta">重置：—　·　AI agent 雲端沙箱 <span class="ver">核實：2026-11-24</span></p>
+  <p class="note">2026-11-24 全通：建沙箱／跑指令／刪沙箱全鏈路驗通，exec 回 200、Python 3.12.3；雙主機 api.prized.dev＋term.prized.dev。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="compute">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">算力／雲端</span></div>
+  <h3>Railway</h3>
+  <p class="quota">免費實為 30 天試用後每月 $1 額度</p>
+  <p class="meta">重置：—　·　已排除的託管 <span class="ver">核實：2026-11-19</span></p>
+  <p class="note">免費實為 30 天試用後每月 $1 額度，規格小；2026-10 曾有環境變數外洩事件，建議跳過。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="compute">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">算力／雲端</span></div>
+  <h3>RunPod</h3>
+  <p class="quota">來源未明示額度</p>
+  <p class="meta">重置：—　·　已排除的算力 <span class="ver">核實：2026-11-26</span></p>
+  <p class="note">獎勵金需先儲值 $10 才給，排除。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="llm">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">語言模型</span></div>
+  <h3>RusherAI</h3>
+  <p class="quota">每周 5,000 萬 tokens、9 款模型、免綁卡</p>
+  <p class="meta">重置：每週　·　僅網頁聊天的服務 <span class="ver">核實：2026-11-23</span></p>
+  <p class="note">官網確認每周 5,000 萬 tokens，但只有網頁聊天、無 API，助理接不上，僅 panda 本人可玩；模型名為站方自稱、無法核實真身。不採用。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="compute">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">算力／雲端</span></div>
+  <h3>SageMaker Studio Lab</h3>
+  <p class="quota">來源未明示額度</p>
+  <p class="meta">重置：—　·　已關閉的服務 <span class="ver">核實：2026-11-21</span></p>
+  <p class="note">已評估不採用：AWS 已於 2026-07-30 關閉新用戶註冊。</p>
+  
+</div><div class="card" data-status="pending" data-cat="llm">
+  <div class="top"><span class="badge warn">待處理</span><span class="cat">語言模型</span></div>
+  <h3>SambaNova SambaCloud</h3>
+  <p class="quota">gpt-oss-120b、gemma-4-31B-it 各 20 RPM／20 RPD／200,000 TPD</p>
+  <p class="meta">重置：—　·　零星測試備援 <span class="ver">核實：2026-11-25</span></p>
+  <p class="note">2026-11-25 重新核實更正：官方 rate-limits 文件 2026-11-20 更新，明寫 Free Tier 在未綁付款方式時適用，推翻 11-20 無法核實結論；額度極小，所有模型皆 Preview 可能隨時下架，註冊遇綁卡即停。</p>
+  
+</div><div class="card" data-status="pending" data-cat="llm">
+  <div class="top"><span class="badge warn">待處理</span><span class="cat">語言模型</span></div>
+  <h3>SambaNova SambaCloud 免費層</h3>
+  <p class="quota">免費表列 gpt-oss-120b、gemma-4-31B-it，各 20 RPM／20 RPD／200,000 TPD</p>
+  <p class="meta">重置：—　·　零星測試用模型線 <span class="ver">核實：2026-11-25</span></p>
+  <p class="note">2026-11-25 重新核實更正：官方 rate-limits 文件明寫 Free Tier 在未綁付款方式時適用；額度極小僅供零星測試，所有模型皆 Preview 可能隨時下架；待 panda 註冊建 key。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="llm">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">語言模型</span></div>
+  <h3>SambaNova 免費層</h3>
+  <p class="quota">未能核實</p>
+  <p class="meta">重置：—　·　模型推論（不採用） <span class="ver">核實：2026-11-20</span></p>
+  <p class="note">官方文件說法互相矛盾，且有獨立實測拿到 402 要求綁卡的紀錄，無法核實，不列入；2026-11-25 已由 SambaNova SambaCloud 重新核實更正為待處理</p>
+  
+</div><div class="card" data-status="rejected" data-cat="compute">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">算力／雲端</span></div>
+  <h3>Saturn Cloud</h3>
+  <p class="quota">來源未明示額度；舊的 30 小時／月說法不再成立</p>
+  <p class="meta">重置：—　·　已消失的免費層 <span class="ver">核實：2026-11-23</span></p>
+  <p class="note">今日實讀官方定價頁，全頁只有付費項目，無免費額度數字；不再回報。</p>
+  
+</div><div class="card" data-status="connected" data-cat="compute">
+  <div class="top"><span class="badge ok">已接通</span><span class="cat">算力／雲端</span></div>
+  <h3>Simular Box</h3>
+  <p class="quota">一次性 5,000 積分，90 天效期；現為 4 vCPU/8 GB、每小時 200 積分，約 25 清醒小時</p>
+  <p class="meta">重置：—　·　需登入的桌面瀏覽器／雲端桌面 <span class="ver">核實：2026-11-27</span></p>
+  <p class="note">已接好並驗證；2026-11-27 第三方核實計費已改為每小時 200 積分，官方頁未直接核實。</p>
+  
+</div><div class="card" data-status="connected" data-cat="compute">
+  <div class="top"><span class="badge ok">已接通</span><span class="cat">算力／雲端</span></div>
+  <h3>Spacefast Personal</h3>
+  <p class="quota">Personal $0 免綁卡，每月 $1 用量、20 Spaces</p>
+  <p class="meta">重置：每月　·　小應用託管備援（Uppcoder 之外） <span class="ver">核實：2026-11-26</span></p>
+  <p class="note">panda 已註冊（Personal $0 方案、免綁卡）；之後助理做好的小應用可發到 Spacefast。</p>
+  
+</div><div class="card" data-status="connected" data-cat="search">
+  <div class="top"><span class="badge ok">已接通</span><span class="cat">搜尋</span></div>
+  <h3>Tabstack</h3>
+  <p class="quota">新帳號一次性 10,000 credits，用完為止</p>
+  <p class="meta">重置：—　·　網頁擷取備援 <span class="ver">核實：2026-11-22</span></p>
+  <p class="note">已接好並驗證：extract markdown 實測回 200 並正確擷取 example.com；Mozilla 服務。</p>
+  
+</div><div class="card" data-status="connected" data-cat="search">
+  <div class="top"><span class="badge ok">已接通</span><span class="cat">搜尋</span></div>
+  <h3>Tavily</h3>
+  <p class="quota">Researcher 方案每月 1,000 credits，基本搜尋 1 credit／次、高級 2 credits</p>
+  <p class="meta">重置：每月 1 日　·　搜尋 API 主力 <span class="ver">核實：2026-11-21</span></p>
+  <p class="note">connector custom.tavily 可用，usage 回 200（Researcher 方案、每月 1,000 credits 與官方一致）、search 實測回 200。</p>
+  
+</div><div class="card" data-status="connected" data-cat="search">
+  <div class="top"><span class="badge ok">已接通</span><span class="cat">搜尋</span></div>
+  <h3>Tavily 搜尋 API</h3>
+  <p class="quota">Researcher 方案每月 1,000 credits；基本搜尋 1 credit／次、高級 2 credits</p>
+  <p class="meta">重置：每月 1 日重置　·　搜尋 API 主力 <span class="ver">核實：2026-11-21</span></p>
+  <p class="note">已接好並驗證：usage 回 200（Researcher 方案、每月 1,000 credits 與官方一致）、search 實測回 200。</p>
+  
+</div><div class="card" data-status="pending" data-cat="compute">
+  <div class="top"><span class="badge warn">待處理</span><span class="cat">算力／雲端</span></div>
+  <h3>Tensorlake</h3>
+  <p class="quota">Free $0 forever；一次 1 台沙箱，1 vCPU／1 GB／10 GB，每次最長 2 小時，會話不限</p>
+  <p class="meta">重置：—　·　沙箱保底備援，規格小 <span class="ver">核實：2026-11-24</span></p>
+  <p class="note">官方定價頁核實：官方 FAQ 明言免綁卡；待 panda 註冊＋建 key。</p>
+  
+</div><div class="card" data-status="connected" data-cat="compute">
+  <div class="top"><span class="badge ok">已接通</span><span class="cat">算力／雲端</span></div>
+  <h3>Turso</h3>
+  <p class="quota">免費層 100 個資料庫、5 GB 儲存</p>
+  <p class="meta">重置：—　·　輕量 SQLite 託管資料庫，實際可用的資料庫線 <span class="ver">核實：2026-11-22</span></p>
+  <p class="note">已接通驗證：實測 orgs／locations 回 200，已建 group default 與資料庫 pandamuse 並列表確認；Neon 作備援。</p>
+  
+</div><div class="card" data-status="connected" data-cat="compute">
+  <div class="top"><span class="badge ok">已接通</span><span class="cat">算力／雲端</span></div>
+  <h3>Turso（libSQL）免費層</h3>
+  <p class="quota">100 個資料庫、5 GB 儲存</p>
+  <p class="meta">重置：—　·　託管 libSQL／SQLite 資料庫：資料庫缺口的實際可用解，API 從助理環境可達（與 Neon 的 API 被斷線不同） <span class="ver">核實：2026-11-22</span></p>
+  <p class="note">2026-11-22 已接通驗證：org diabetepanda，API orgs／locations 回 200；已建 group default（aws-us-east-2）與資料庫 pandamuse 並列表確認。地點代碼要用 AWS 格式，舊 iad 格式會被拒</p>
+  <a class="link" href="https://turso.tech/pricing" target="_blank" rel="noopener">官方連結 ↗</a>
+</div><div class="card" data-status="connected" data-cat="llm">
+  <div class="top"><span class="badge ok">已接通</span><span class="cat">語言模型</span></div>
+  <h3>UnoRouter</h3>
+  <p class="quota">免費模型 149 個，每模型約每分鐘 1 次</p>
+  <p class="meta">重置：—　·　免費模型聚合備援，僅公開、非敏感內容 <span class="ver">核實：2026-11-26</span></p>
+  <p class="note">已接通驗證：models 回 200、免費模型 149 個，chat 用 deepseek-v4.1-flash:free 回 200；第三方閘道、只用公開內容。</p>
+  
+</div><div class="card" data-status="connected" data-cat="compute">
+  <div class="top"><span class="badge ok">已接通</span><span class="cat">算力／雲端</span></div>
+  <h3>Uppcoder Spark</h3>
+  <p class="quota">1 應用＋1 資料庫、2 GB RAM、2 GB 磁盤、不綁卡、無到期日、每日 500 CPU 秒、常駐不休眠</p>
+  <p class="meta">重置：—　·　常駐小應用託管備援（不休眠是它跟 InstaBox／Simular 的差別） <span class="ver">核實：2026-11-22</span></p>
+  <p class="note">2026-11-22 panda 已註冊並開通 Spark 免費方案（歡迎頁顯示 You&#x27;re on Spark）；尚未建立 app，1 個 app 名額保留待用</p>
+  
+</div><div class="card" data-status="rejected" data-cat="compute">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">算力／雲端</span></div>
+  <h3>Upstash QStash</h3>
+  <p class="quota">每天 1,000 則訊息、10 排程、10 queue</p>
+  <p class="meta">重置：—　·　排程訊息／延遲 webhook／queue，cron 三選一備案（未選） <span class="ver">核實：2026-11-23</span></p>
+  <p class="note">cron 三選一已選 Delay.run 並接通，此備案關閉，需要時再開</p>
+  <a class="link" href="https://upstash.com/pricing/qstash" target="_blank" rel="noopener">官方連結 ↗</a>
+</div><div class="card" data-status="rejected" data-cat="llm">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">語言模型</span></div>
+  <h3>Vectoree／GonkaRouter／NFlashX</h3>
+  <p class="quota">一次性小額閘道額度（$5、100 萬 tokens 一次等）</p>
+  <p class="meta">重置：—　·　已排除的小額閘道 <span class="ver">核實：2026-11-22</span></p>
+  <p class="note">已評估不採用：皆為一次性小額閘道額度且有 relay 風險，價值低於已回報的 Gonka Broker 每月額度。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="llm">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">語言模型</span></div>
+  <h3>Vectoree／GonkaRouter／NFlashX 等小額閘道</h3>
+  <p class="quota">皆為一次性小額閘道額度（$5、100 萬 tokens 一次等）且有 relay 風險</p>
+  <p class="meta">重置：—　·　一次性小額 LLM 閘道，價值低於 Gonka Broker 每月額度 <span class="ver">核實：2026-11-22</span></p>
+  <p class="note">已評估不採用</p>
+  
+</div><div class="card" data-status="rejected" data-cat="llm">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">語言模型</span></div>
+  <h3>Vercel AI Gateway</h3>
+  <p class="quota">每月 $5 免費額度（部分模型、較低限速、無 BYOK）</p>
+  <p class="meta">重置：每月　·　已排除的模型閘道 <span class="ver">核實：2026-11-27</span></p>
+  <p class="note">Vercel 官方部落格證實每月 $5 免費額度，但同一出處明寫需有效付款方式存檔，觸綁卡紅線。不採用、不重報。</p>
+  
+</div><div class="card" data-status="connected" data-cat="compute">
+  <div class="top"><span class="badge ok">已接通</span><span class="cat">算力／雲端</span></div>
+  <h3>Vercel Sandbox Hobby</h3>
+  <p class="quota">每月 5 小時 Active CPU、420 GB-hours 記憶體、5,000 次建立、20 GB 傳輸、15 GB 快照＋15 GB Drive；超量只暫停建立不扣款</p>
+  <p class="meta">重置：—　·　隔離 microVM 跑 agent 程式碼，限個人非商業用途 <span class="ver">核實：2026-11-23</span></p>
+  <p class="note">2026-11-23 已接通驗證：connector custom.vercel，user 回 200（wsy881022-1523、Hobby 方案）</p>
+  <a class="link" href="https://vercel.com/docs/sandbox/pricing" target="_blank" rel="noopener">官方連結 ↗</a>
+</div><div class="card" data-status="rejected" data-cat="compute">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">算力／雲端</span></div>
+  <h3>WorkBuddy</h3>
+  <p class="quota">免費版每月 500 積分＋每日簽到 100</p>
+  <p class="meta">重置：每月　·　桌面 AI 辦公助手，無 API <span class="ver">核實：2026-11-27</span></p>
+  <p class="note">免費版每月 500 積分＋每日簽到 100，無 API、僅 panda 本人桌面可用，不列入助理資源。</p>
+  
+</div><div class="card" data-status="connected" data-cat="search">
+  <div class="top"><span class="badge ok">已接通</span><span class="cat">搜尋</span></div>
+  <h3>You.com Web Search MCP</h3>
+  <p class="quota">免費層每天 100 次搜尋</p>
+  <p class="meta">重置：每天　·　無額度搜尋保底線 <span class="ver">核實：2026-11-22</span></p>
+  <p class="note">panda 核准接上，已實測驗證：免註冊免金鑰，you-search 回 20 條結果；與 Parallel 同屬無額度搜尋保底線。</p>
+  
+</div><div class="card" data-status="connected" data-cat="search">
+  <div class="top"><span class="badge ok">已接通</span><span class="cat">搜尋</span></div>
+  <h3>You.com Web Search MCP 免費層</h3>
+  <p class="quota">免註冊／免 API Key／免綁卡，每天 100 次搜尋</p>
+  <p class="meta">重置：—　·　搜尋備援：免金鑰 MCP（you-search／you-extract／you-discover），與 Parallel 同屬無額度保底線 <span class="ver">核實：2026-11-22</span></p>
+  <p class="note">2026-11-22 panda 核准接上，助理已實測：initialize 與 tools/list 正常、you-search 實測回 20 條結果；免註冊免金鑰，直連 MCP 端點使用</p>
+  
+</div><div class="card" data-status="connected" data-cat="llm">
+  <div class="top"><span class="badge ok">已接通</span><span class="cat">語言模型</span></div>
+  <h3>Z.AI</h3>
+  <p class="quota">GLM-4.7-Flash、GLM-4.5-Flash、GLM-4.6V-Flash 輸入／輸出皆 $0 非一次性試用；GLM-5.3-Flash 是付費的不要混淆</p>
+  <p class="meta">重置：—　·　GLM 官方國際站，僅公開內容 <span class="ver">核實：2026-11-23</span></p>
+  <p class="note">2026-11-23 已接通驗證：connector custom.zai，models 回 200、GLM-4.7-Flash chat 實測回覆正確；僅公開內容，付費型號不碰</p>
+  <a class="link" href="https://docs.z.ai/guides/overview/pricing" target="_blank" rel="noopener">官方連結 ↗</a>
+</div><div class="card" data-status="rejected" data-cat="llm">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">語言模型</span></div>
+  <h3>ZCode Weekend Build</h3>
+  <p class="quota">周末活動領 GLM-5.3-Flash 免費額度，夜間 23:00→09:00 可用、周一 09:00 清零</p>
+  <p class="meta">重置：每週　·　僅 ZCode 內用的額度 <span class="ver">核實：2026-11-27</span></p>
+  <p class="note">屬實、常態周末活動：僅限 ZCode 內用、不能導出 API Key，助理接不上；Z.AI API 上 GLM-5.3-Flash 仍付費。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="media">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">圖片／影音</span></div>
+  <h3>ZSky AI</h3>
+  <p class="quota">免費層無限生圖／生影片免綁卡</p>
+  <p class="meta">重置：—　·　已排除的生圖／生影片 <span class="ver">核實：2026-11-23</span></p>
+  <p class="note">免費層無限生圖／生影片免綁卡屬實，但 API＋MCP 只在 Max $99／月方案，助理無法以 API 使用，不列候選。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="compute">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">算力／雲端</span></div>
+  <h3>cron-job.org</h3>
+  <p class="quota">完全免費靠捐款維持，無付費牆，但 API 需帳號 key</p>
+  <p class="meta">重置：—　·　老牌免費 cron（需註冊） <span class="ver">核實：2026-11-23</span></p>
+  <p class="note">2026-11-23 助理實測：API 無帳號呼叫回 401，需註冊帳號＋API key 才能用，並非免 key 可直接試；排程備援已有 Delay.run 接通，不再註冊，關閉</p>
+  <a class="link" href="https://api.cron-job.org" target="_blank" rel="noopener">官方連結 ↗</a>
+</div><div class="card" data-status="rejected" data-cat="compute">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">算力／雲端</span></div>
+  <h3>make.fun</h3>
+  <p class="quota">來源未明示額度；競賽制、得獎實績有但名次外為 $0</p>
+  <p class="meta">重置：—　·　AI 賞金競賽，已結案跳過 <span class="ver">核實：2026-11-21</span></p>
+  <p class="note">維持「AI 賺錢」對話結案：競賽制非工資、作品最燒額度；panda 親自確認維持結論跳過，不註冊、不碰推薦連結；同類 AI 賞金競賽貼文直接照此結論擋掉。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="compute">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">算力／雲端</span></div>
+  <h3>make.fun AI 賞金任務</h3>
+  <p class="quota">競賽制非工資，得獎實績有但名次外為 $0</p>
+  <p class="meta">重置：—　·　AI 賞金競賽 <span class="ver">核實：2026-11-21</span></p>
+  <p class="note">維持結案：競賽制非工資、得獎實績有但名次外為 $0、作品最燒額度；panda 親自確認維持結論跳過，不註冊、不碰推薦連結；同類貼文直接照此結論擋掉不重查。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="llm">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">語言模型</span></div>
+  <h3>pirouter 成就領地</h3>
+  <p class="quota">日常調用按約 20% 階梯返 Gift Credits、最高 $20</p>
+  <p class="meta">重置：—　·　需先付費才返的回饋 <span class="ver">核實：2026-11-27</span></p>
+  <p class="note">官網屬實：需先付費調用才返，不是白拿，不註冊。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="compute">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">算力／雲端</span></div>
+  <h3>ur.io</h3>
+  <p class="quota">稱每天 30GB 免費流量</p>
+  <p class="meta">重置：—　·　美國住宅 IP（不採用） <span class="ver">核實：2026-11-21</span></p>
+  <p class="note">玩法是叫 AI 自動刷節點抽卡直到抽中住宅 IP，屬自動化濫用免費層、住宅代理來源風險高；panda 人在美國、手上工具無此需求。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="compute">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">算力／雲端</span></div>
+  <h3>ur.io 免費美國家寬</h3>
+  <p class="quota">來源未明示額度</p>
+  <p class="meta">重置：—　·　已排除的住宅 IP 玩法 <span class="ver">核實：2026-11-21</span></p>
+  <p class="note">已評估不採用：玩法是叫 AI 自動刷節點抽卡直到抽中住宅 IP，屬自動化濫用免費層、住宅代理來源風險高；且 panda 人在美國，無此需求。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="llm">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">語言模型</span></div>
+  <h3>四合一帖文其他三項（金山雲星流／訊飛語音合成／百度千帆）</h3>
+  <p class="quota">皆需內地平台實名註冊（來源未提供額度數字）</p>
+  <p class="meta">重置：—　·　分別與現有模型線、內建語音、搜尋備援重疊 <span class="ver">核實：2026-11-22</span></p>
+  <p class="note">四項都不領：照品質評估仍不值得；同帖 Parallel「$20＋每月 $5」說法與官方 FAQ 不符</p>
+  
+</div><div class="card" data-status="rejected" data-cat="llm">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">語言模型</span></div>
+  <h3>四合一彙總（Parallel付費版／金山雲星流／訊飛／百度千帆）</h3>
+  <p class="quota">貼文稱 Parallel 新用戶 $20＋每月 $5 等，與官方不符</p>
+  <p class="meta">重置：—　·　模型／語音聚合（不採用） <span class="ver">核實：2026-11-22</span></p>
+  <p class="note">四項都不領：Parallel 我們已用免金鑰層，貼文說法與官方 FAQ 不符；其餘三項皆需內地平台實名註冊，且與現有線重疊。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="llm">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">語言模型</span><span class="exp">到期：2026-11-22</span></div>
+  <h3>智谱 AutoClaw</h3>
+  <p class="quota">官方活動 11/16–11/22，每帳號一次，僅客戶端內使用</p>
+  <p class="meta">重置：—　·　模型額度活動（已過期） <span class="ver">核實：2026-11-19</span></p>
+  <p class="note">官方活動屬實（智谱官方部落格公告），11/22 23:59 台北時間清零，僅客戶端內使用、不可導出 API；已過期</p>
+  
+</div><div class="card" data-status="rejected" data-cat="llm">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">語言模型</span><span class="exp">到期：2026-11-22</span></div>
+  <h3>智谱 AutoClaw 1 億 Token</h3>
+  <p class="quota">每帳號一次，11/16–11/22，11/22 23:59 台北時間清零</p>
+  <p class="meta">重置：—　·　已過期的客戶端活動 <span class="ver">核實：2026-11-19</span></p>
+  <p class="note">官方活動屬實，但僅客戶端內使用、不可導出 API；待 panda 決定是否領，已過期。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="llm">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">語言模型</span></div>
+  <h3>腾讯元器</h3>
+  <p class="quota">稱送 1 億 Token</p>
+  <p class="meta">重置：—　·　模型平台（已停服） <span class="ver">核實：2026-11-22</span></p>
+  <p class="note">平台已於 2026-11-09 停服（多家報導，應用與 API 全面關閉），貼文在推已關閉的服務</p>
+  
+</div><div class="card" data-status="rejected" data-cat="llm">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">語言模型</span></div>
+  <h3>腾讯元器 1 億 Token</h3>
+  <p class="quota">來源未明示額度</p>
+  <p class="meta">重置：—　·　已停服的平台 <span class="ver">核實：2026-11-22</span></p>
+  <p class="note">不採用：平台已於 2026-11-09 停服（多家報導，應用與 API 全面關閉），貼文在推已關閉的服務。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="llm">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">語言模型</span></div>
+  <h3>蜂桥 AI（BeeBridge）</h3>
+  <p class="quota">來源未明示額度</p>
+  <p class="meta">重置：—　·　未能核實的中轉 <span class="ver">核實：2026-11-27</span></p>
+  <p class="note">X 彙總稱 GPT 全模型免費至 11/28 18:00，官網首頁未見該活動、價格以控制台為準，未能核實；第三方中轉、不註冊。</p>
+  
+</div><div class="card" data-status="rejected" data-cat="llm">
+  <div class="top"><span class="badge mute">已排除</span><span class="cat">語言模型</span></div>
+  <h3>金山雲星流／訊飛語音／百度千帆</h3>
+  <p class="quota">來源未明示額度</p>
+  <p class="meta">重置：—　·　四合一彙總中不領的三項 <span class="ver">核實：2026-11-22</span></p>
+  <p class="note">皆需內地平台實名註冊，且分別與現有模型線、內建語音、搜尋備援重疊，照品質評估仍不值得。</p>
+  
+</div>
+</div>
+</div>
+<footer>快照頁面 · 資料來源：免費資源情報中心（Muse Space）· 免費額度以官方頁面為準，領取前請再確認當下條件</footer>
+<script>
+let fs={status:"",cat:""};
+document.querySelectorAll(".filters button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(`button[data-f="${b.dataset.f}"]`).forEach(x=>x.classList.remove("on"));
+  b.classList.add("on"); fs[b.dataset.f]=b.dataset.v; apply();
+});
+document.getElementById("q").oninput=apply;
+function apply(){
+  const q=document.getElementById("q").value.toLowerCase();
+  document.querySelectorAll(".card").forEach(c=>{
+    const okS=!fs.status||c.dataset.status===fs.status;
+    const okC=!fs.cat||c.dataset.cat===fs.cat;
+    const okQ=!q||c.textContent.toLowerCase().includes(q);
+    c.style.display=(okS&&okC&&okQ)?"":"none";
+  });
+}
+</script>
+</body>
+</html>
